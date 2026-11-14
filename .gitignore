@@ -1,0 +1,17 @@
+# Секреты и окружение
+.env
+venv/
+.venv/
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# Локальная база данных
+*.db
+*.sqlite3
+data/
+
+# Настройки редакторов
+.idea/
+.vscode/

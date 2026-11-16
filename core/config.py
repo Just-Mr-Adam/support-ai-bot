@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     database_url: str = "sqlite:///./data/support.db"
     admin_api_key: str = "changeme"
+    telegram_proxy_url: str = "" 
 
 
 settings = Settings()

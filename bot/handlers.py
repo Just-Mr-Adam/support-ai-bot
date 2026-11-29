@@ -14,7 +14,6 @@ router = Router()
 async def cmd_start(message: types.Message):
     await message.answer("Привет! Задай вопрос, и я постараюсь на него ответить.")
 
-# Обработчик текстовых сообщений
 @router.message(F.text)
 async def handle_question(message: types.Message):
     user_id = message.from_user.id
@@ -22,19 +21,18 @@ async def handle_question(message: types.Message):
     text = message.text
 
     with SessionLocal() as session:
-        # Пытаемся найти ответ в локальной базе
+        # Пытаемся найти ответ в базе
         kb_result = find_in_kb(session, text)
         
         if kb_result:
             answer = kb_result.answer
             source = "kb"
-            kb_entry_id = kb_result.id # Ссылка на запись в KB
+            kb_entry_id = kb_result.id
         else:
             answer = await generate_ai_answer(text)
             source = "ai"
-            kb_entry_id = None # Нет ссылки, так как ответил ИИ
+            kb_entry_id = None
 
-        # Сохранение истории в БД
         new_question = Question(
             user_id=user_id,
             username=username,
@@ -54,7 +52,7 @@ async def handle_question(message: types.Message):
     builder.button(text="👎 Бесполезно", callback_data=f"feedback:{question_id}:-1")
     builder.adjust(2) # Ставим кнопки в один ряд
 
-    prefix = "🤖 *AI-ответ:*\n\n" if source == "ai" else "📚 *Из базы знаний:*\n\n"
+    prefix = "🤖 *AI-ответ:*\n\n" if source == "ai" else ""
     
     await message.answer(
         text=f"{prefix}{answer}",

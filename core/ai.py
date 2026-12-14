@@ -3,7 +3,7 @@ from core.config import settings
 
 async def generate_ai_answer(question: str) -> str:
     if not settings.openai_api_key:
-        return "🤖 Извините, сервис ИИ временно недоступен."
+        return "Извините, сервис ИИ временно недоступен."
 
     client = AsyncOpenAI(
         api_key=settings.openai_api_key,
@@ -14,7 +14,7 @@ async def generate_ai_answer(question: str) -> str:
         response = await client.chat.completions.create(
             model=settings.ai_model_name,
             messages=[
-                {"role": "system", "content": "Ты — вежливый ассистент техподдержки. Отвечай кратко и по делу."},
+                {"role": "system", "content": settings.ai_system_prompt},
                 {"role": "user", "content": question}
             ],
             temperature=0.7,
@@ -23,4 +23,4 @@ async def generate_ai_answer(question: str) -> str:
         return response.choices[0].message.content
     except Exception as e:
         print(f"Ошибка при запросе к ИИ: {e}")
-        return "🤖 Извините, у меня проблемы с подключением к нейросети."
+        return "Извините, у меня проблемы с подключением к нейросети."

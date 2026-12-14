@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    container_name: support_ai_api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  bot:
+    build: .
+    container_name: support_ai_bot
+    command: python -m bot.main
+    env_file:
+      - .env
+    environment:
+      - TELEGRAM_PROXY_URL=socks5://host.docker.internal:12334
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - api
+    restart: unless-stopped
